@@ -1,0 +1,10 @@
+#lang racket
+(require rackunit)
+
+; add two numbers together
+(define (add-nums a b)
+  (+ a b))
+
+(add-nums 3 2)
+
+(check-equal? (add-nums 5 6) 11)

@@ -1,0 +1,18 @@
+#lang typed/racket
+
+;; joins list of strings in reverse order
+(define (rev-str-app [str-list : (Listof String)]) : String
+  #;(match str-list
+    ['()        ....]
+    [(cons f r) .... f .... (rev-str-app r)])
+  (match str-list
+    ['() ""]
+    [(cons f r) (string-append f (rev-str-app r))]))
+
+(check-equal? (rev-str-app
+               (cons "ball"
+                     (cons "juice"
+                           (cons "frog"))))
+              "frogjuiceball")
+
+(check-equal? (rev-str-app '()) "")
